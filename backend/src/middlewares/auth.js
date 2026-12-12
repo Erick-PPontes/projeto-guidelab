@@ -6,7 +6,7 @@ const autenticar = (req, res, next) => {
   const token = authHeader && authHeader.split(' ')[1]
 
   if (!token) {
-    return res.status(401).json({erro:'Token não fornecido' })
+    return res.status(401).json({ erro: 'Token não fornecido' })
   }
 
   try {
@@ -14,9 +14,15 @@ const autenticar = (req, res, next) => {
     req.usuario = decoded
     next()
   } catch (error) {
-    console.error(error)
-    return res.status(403).json({erro:'Token inválido ou expirado' })
+    return res.status(403).json({ erro: 'Token inválido ou expirado' })
   }
 }
 
-module.exports = autenticar
+const isAdmin = (req, res, next) => {
+  if (!req.usuario || req.usuario.role !== 'admin') {
+    return res.status(403).json({ erro: 'Acesso restrito a administradores' })
+  }
+  next()
+}
+
+module.exports = { autenticar, isAdmin }
