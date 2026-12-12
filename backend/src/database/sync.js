@@ -6,12 +6,13 @@ require('../models/Exame')
 require('../models/ExameRecomendado')
 require('../models/ListaSalva')
 
-const sincronizar = async() => {
-  try{
-    await sequelize.sync({ alter: true })
+const sincronizar = async () => {
+  try {
+    await sequelize.sync()
     console.log('Banco de dados sincronizado!')
-  } catch (error){
-    console.error('Erro ao sincronizar banco:',error)
+  } catch (error) {
+    console.error('Erro ao sincronizar banco:', error)
+    throw error
   }
 }
 

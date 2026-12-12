@@ -20,6 +20,9 @@ function Resultado() {
     const params = new URLSearchParams()
     if (sexo) params.append('sexo', sexo)
     if (idade) params.append('idade', idade)
+    if (categorias && categorias.length > 0) {
+      params.append('categorias', categorias.join(','))
+    }
 
     api.get(`/exames/recomendados?${params}`)
       .then(res => {
