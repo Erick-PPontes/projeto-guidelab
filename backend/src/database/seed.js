@@ -12,7 +12,7 @@ const popular = async () => {
     console.log('Banco formatado...')
 
   const senha = await bcrypt.hash('admin123', 10)
-  await Usuario.create({ nome: 'Admin Lab', email: 'admin@lab.com', senha })
+ await Usuario.create({ nome: 'Admin Lab', email: 'admin@lab.com', senha, role: 'admin' })
     //categorias
   const rins = await Categoria.create({ nome: 'Rins', descricao: 'Avalia a função renal'})
   const figado = await Categoria.create({ nome: 'Fígado', descricao: 'Avalia a função hepática' })
