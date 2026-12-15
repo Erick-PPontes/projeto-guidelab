@@ -8,12 +8,13 @@ function Navbar() {
   const sair = () => {
     localStorage.removeItem('token')
     localStorage.removeItem('nome')
+    localStorage.removeItem('role')
     navigate('/')
   }
 
   return (
-    <nav style={styles.nav}>
-      <Link to="/">
+    <nav className="navbar-container no-print">
+      <Link to="/" style={styles.brand}>
         <img src="/logo.png" alt="GuideLab" style={styles.logo} />
       </Link>
 
@@ -21,7 +22,7 @@ function Navbar() {
         {token ? (
           <>
             <Link to="/minhas-listas" style={styles.linkNav}>
-               Minhas Listas
+              Minhas Listas
             </Link>
             <div style={styles.usuario}>
               <div style={styles.avatar}>
@@ -47,44 +48,40 @@ function Navbar() {
 }
 
 const styles = {
-  nav: {
+  brand: {
     display: 'flex',
-    justifyContent: 'space-between',
     alignItems: 'center',
-    padding: '0 48px',
-    height: '72px',
-    backgroundColor: '#FFFFFF',
-    boxShadow: '0 1px 8px rgba(0,0,0,0.09)',
-    position: 'sticky',
-    top: 0,
-    zIndex: 100,
-    boxSizing: 'border-box', 
+    flexShrink: 0,
   },
   logo: {
-    height: '100px',
+    height: '56px',
     width: 'auto',
     display: 'block',
+    objectFit: 'contain',
   },
   links: {
     display: 'flex',
     alignItems: 'center',
-    gap: '12px', 
+    gap: '10px',
+    flexWrap: 'wrap',
+    justifyContent: 'flex-end',
   },
   linkNav: {
     color: '#2C3060',
-    fontSize: '15px',
+    fontSize: '14px',
     fontWeight: '600',
-    padding: '8px 14px',
+    padding: '8px 12px',
     borderRadius: '8px',
-    textDecoration: 'none', 
+    textDecoration: 'none',
     fontFamily: "'Inter', sans-serif",
+    whiteSpace: 'nowrap',
   },
   usuario: {
     display: 'flex',
     alignItems: 'center',
     gap: '8px',
     backgroundColor: '#E0F7F8',
-    padding: '6px 14px 6px 6px',
+    padding: '5px 12px 5px 5px',
     borderRadius: '20px',
   },
   avatar: {
@@ -109,24 +106,26 @@ const styles = {
   botaoCadastro: {
     backgroundColor: '#C41E2C',
     color: '#fff',
-    padding: '10px 22px',
+    padding: '9px 18px',
     borderRadius: '8px',
     fontWeight: '700',
     fontSize: '14px',
-    textDecoration: 'none', 
+    textDecoration: 'none',
     fontFamily: "'Inter', sans-serif",
     display: 'inline-block',
+    whiteSpace: 'nowrap',
   },
   botaoSair: {
     backgroundColor: 'transparent',
     color: '#C41E2C',
     border: '1.5px solid #C41E2C',
-    padding: '8px 16px',
+    padding: '7px 14px',
     borderRadius: '8px',
     fontSize: '14px',
     fontWeight: '600',
-    cursor: 'pointer', 
+    cursor: 'pointer',
     fontFamily: "'Inter', sans-serif",
+    whiteSpace: 'nowrap',
   }
 }
 
