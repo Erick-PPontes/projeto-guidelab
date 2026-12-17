@@ -97,10 +97,11 @@ Antes de abrir qualquer Pull Request para a branch `main`, execute a suíte auto
 
 ## Documentação e Entregáveis
 
-- Especificação SDD e ADR: [`docs/spec.md`](docs/spec.md)
-- Plano e Casos de Teste: [`docs/TestCasePlan.md`](docs/TestCasePlan.md)
-- Manual do Usuário: `Manual_do_Usuário.pdf` *(em construção)*
-- Registro de Utilização da IA: `Registro_de_Utilização_da_IA.pdf` *(em construção)*
+* [Especificação e ADR-01](docs/spec.md)
+* [Plano e Evidências de Testes](docs/TestCasePlan.md)
+* [Manual do Usuário](docs/Manual_do_Usu%C3%A1rio.pdf)
+* [Registro de Utilização da IA](docs/Registro_de_Utiliza%C3%A7%C3%A3o_da_IA.pdf)
+* [Apresentação Final (Slides)](docs/Apresentacao_GuidLab.pdf)
 
 ---
 
