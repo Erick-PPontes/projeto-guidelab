@@ -56,3 +56,47 @@ Validar as regras de negócio, a segurança de rotas (RBAC) e os fluxos funciona
 ## 6. Resumo da Execução Automatizada
 * **Suítes executadas:** 2 (`fichaService.test.js` e `api.test.js`)
 * **Total de testes automatizados:** 16 aprovados, 0 falhas
+
+---
+
+## Evidências de Execução e Defeitos Corrigidos
+
+### Resultado da Suíte Automatizada (`npm test`)
+
+Execução realizada em banco SQLite isolado em memória (`:memory:`) com Jest e Supertest:
+
+```text
+ PASS  backend/tests/api.test.js
+  ● Console
+
+    console.log
+      ◇ injected env (1) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+
+      at _log (node_modules/dotenv/lib/main.js:131:11)
+
+    console.log
+      ◇ injected env (0) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+
+      at _log (node_modules/dotenv/lib/main.js:131:11)
+
+    console.log
+      ◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+
+      at _log (node_modules/dotenv/lib/main.js:131:11)
+
+ PASS  backend/tests/fichaService.test.js
+
+Test Suites: 2 passed, 2 total
+Tests:       16 passed, 16 total
+Snapshots:   0 total
+Time:        5.146 s
+Ran all test suites.
+```
+
+### Defeitos Identificados e Correções Aplicadas
+
+| Defeito / Incidente Identificado | Causa | Correção Aplicada |
+| :--- | :--- | :--- |
+| Banco vazio após reinício no Render | Disco efêmero da instância gratuita | Rotina de *auto-seed* (`popularSeVazio()`) na inicialização do `server.js` |
+| Falha nativa do `sqlite3` no Linux | Incompatibilidade de binário (`GLIBC`) | Build ajustado para `npm install && npm rebuild sqlite3 --build-from-source` |
+| Erro `404` ao recarregar `/resultado` com `F5` | Roteamento SPA sem redirecionamento | Regra de *Rewrite* (`/*` → `/index.html`) no Render Static Site |
